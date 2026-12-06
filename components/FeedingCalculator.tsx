@@ -16,6 +16,19 @@ import { formatUSD } from '@/lib/format';
 type Plan = 'breastfeeding' | 'formula' | 'combo';
 type FormulaType = 'standardPowder' | 'sensitive' | 'hypoallergenic' | 'readyToFeed';
 
+const FORMULA_ROWS: [FormulaType, string][] = [
+  ['standardPowder', 'Standard powder formula'],
+  ['sensitive', 'Sensitive formula'],
+  ['hypoallergenic', 'Hypoallergenic formula'],
+  ['readyToFeed', 'Ready-to-feed'],
+];
+
+// Year-one supplies band: every supplies row at its low vs. its high.
+const SUPPLIES_YEAR = Object.values(breastfeedingSupplies).reduce(
+  (a, r) => ({ low: a.low + r.low, high: a.high + r.high }),
+  { low: 0, high: 0 },
+);
+
 export function FeedingCalculator() {
   const [plan, setPlan] = useState<Plan>('combo');
   const [formulaType, setFormulaType] = useState<FormulaType>('standardPowder');
@@ -182,12 +195,21 @@ export function FeedingCalculator() {
 
         <div className="card p-6">
           <h3 className="font-semibold text-ink-900 mb-3 text-sm">Ballpark monthly costs</h3>
+          {/* Every figure here is read from formula_cost_per_month.csv and
+              breastfeeding_supplies.csv, so the box cannot drift from the data. */}
           <ul className="text-xs text-ink-700 space-y-1.5">
-            <li className="flex justify-between"><span>Standard powder formula</span><span className="tabular-nums">$150–$320/mo</span></li>
-            <li className="flex justify-between"><span>Sensitive formula</span><span className="tabular-nums">$220–$450/mo</span></li>
-            <li className="flex justify-between"><span>Hypoallergenic formula</span><span className="tabular-nums">$380–$800/mo</span></li>
-            <li className="flex justify-between"><span>Ready-to-feed</span><span className="tabular-nums">$350–$700/mo</span></li>
-            <li className="flex justify-between"><span>Breastfeeding supplies (yr 1)</span><span className="tabular-nums">$150–$1,300</span></li>
+            {FORMULA_ROWS.map(([key, label]) => (
+              <li key={key} className="flex justify-between">
+                <span>{label}</span>
+                <span className="tabular-nums">
+                  {formatUSD(formulaCostPerMonth[key].low)}–{formatUSD(formulaCostPerMonth[key].high)}/mo
+                </span>
+              </li>
+            ))}
+            <li className="flex justify-between">
+              <span>Breastfeeding supplies (yr 1)</span>
+              <span className="tabular-nums">{formatUSD(SUPPLIES_YEAR.low)}–{formatUSD(SUPPLIES_YEAR.high)}</span>
+            </li>
           </ul>
         </div>
 

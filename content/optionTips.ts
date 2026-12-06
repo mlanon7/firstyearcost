@@ -211,7 +211,7 @@ export const tipsFormulaType: Record<string, TipContent> = {
     covers: ['Major brands: Similac Advance, Enfamil NeuroPro, Kirkland, Up & Up, Mama Bear, Bobbie'],
     bestFor: ['Most healthy term babies with no diagnosed sensitivity'],
     tradeoffs: ['Cheapest formula tier; varies by brand and bulk-buy'],
-    example: 'Typical monthly cost: $130–$220 with subscription/bulk; $180–$280 retail.',
+    example: 'Typical monthly cost: $100–$260, from store brands to name brands.',
   },
   sensitive: {
     summary: 'Reduced-lactose or gentle formula — for fussiness, gas, mild reflux.',
@@ -221,7 +221,7 @@ export const tipsFormulaType: Record<string, TipContent> = {
       'After pediatrician-suggested switch',
     ],
     tradeoffs: [
-      'Typically 15–30% more than standard powder',
+      'Typically 10–15% more than standard powder',
       'Not the same as hypoallergenic — talk to pediatrician for true allergies',
     ],
   },
@@ -237,7 +237,7 @@ export const tipsFormulaType: Record<string, TipContent> = {
       'Often covered by insurance/Medicaid/WIC when prescribed; check before paying',
       'Strong taste; some babies need a transition period',
     ],
-    example: 'Typical monthly cost: $400–$700+ before insurance.',
+    example: 'Typical monthly cost: $340–$700 before insurance.',
   },
   readyToFeed: {
     summary: 'Pre-mixed liquid formula in bottles or cans — no mixing.',
@@ -267,7 +267,7 @@ export const tipsDiapers: Record<string, TipContent> = {
     ],
     bestFor: ['Most parents; especially renters, frequent travelers, dual-income households'],
     tradeoffs: [
-      '$700–$1,100 typical year-one bill',
+      '$800–$1,200 typical year-one bill with mainstream brands and wipes',
       'Brand fit varies — buy small packs before committing to a case',
     ],
   },
@@ -287,7 +287,7 @@ export const tipsDiapers: Record<string, TipContent> = {
       'More laundry (~3 loads/week)',
       'Not always accepted at daycare — confirm before buying',
     ],
-    example: 'Year-one cost (DIY laundry): typically $500–$900. With a service: $1,200–$1,800.',
+    example: 'Year-one cost (DIY laundry, including wipes): typically $700–$1,500. With a service: $1,200–$1,800.',
   },
   mix: {
     summary: 'Cloth at home, disposable for daycare and travel.',

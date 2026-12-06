@@ -18,11 +18,11 @@ export const metadata: Metadata = buildPageMetadata({
 const faq: FAQItem[] = [
   {
     q: 'How much does formula cost per month?',
-    a: 'Standard powder formula typically runs $150–$320 per month at 25–30 oz/day in the early months, tapering as solids start. Sensitive formulas are 30–50% more, hypoallergenic formulas can be 2–3× standard, and ready-to-feed is the most expensive on a per-ounce basis.',
+    a: 'Standard powder formula typically runs $100–$260 per month at 25–30 oz/day, depending mostly on store brand versus name brand, and tapers as solids start. Sensitive formulas run about 10–15% more, hypoallergenic formulas about 2× standard, and ready-to-feed costs more per ounce than any powder except hypoallergenic.',
   },
   {
     q: 'Is breastfeeding really free?',
-    a: 'Not entirely. There are real upfront and recurring costs — bottles, storage bags, pump parts replacement, nursing bras and pads, and sometimes a lactation consultant. Most insurers cover one breast pump per pregnancy, which is the largest single line item. Plan for $150–$1,300 over the first year, depending on choices and insurance.',
+    a: 'Not entirely. There are real upfront and recurring costs — bottles, storage bags, pump parts replacement, nursing bras and pads, and sometimes a lactation consultant. Most insurers cover one breast pump per pregnancy, which is the largest single line item. Plan for roughly $280–$1,550 over the first year, depending on choices and insurance.',
   },
   {
     q: 'Does my insurance cover a breast pump?',

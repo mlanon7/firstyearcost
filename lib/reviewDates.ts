@@ -11,23 +11,23 @@
 // reviewDateFor().
 
 export const REVIEW_DATES = {
-  '/':                                   '2026-05-18', // v3 hero + lead magnet
+  '/':                                   '2026-12-06', // Q4 2026 retail data refresh
   '/childcare-calculator':               '2026-05-08',
-  '/diaper-calculator':                  '2026-05-08',
-  '/formula-vs-breastfeeding-calculator':'2026-05-08',
-  '/baby-gear-budget':                   '2026-05-08',
+  '/diaper-calculator':                  '2026-12-06', // Q4 2026 diaper/wipe prices; data-driven comparison box
+  '/formula-vs-breastfeeding-calculator':'2026-12-06', // Q4 2026 formula prices; data-driven ballpark box
+  '/baby-gear-budget':                   '2026-12-06', // Q4 2026 gear prices
   '/birth-insurance-planner':            '2026-05-08',
   '/childcare-subsidy-calculator':       '2026-05-19', // 2026 OBBBA values + step copy
   '/dependent-care-fsa-vs-tax-credit':   '2026-06-13', // new FSA-vs-CDCTC comparison page
   '/c-section-vs-vaginal-cost':          '2026-05-19',
-  '/second-baby-cost':                   '2026-05-18',
-  '/registry-essentials':                '2026-05-17',
+  '/second-baby-cost':                   '2026-12-06', // diaper row matched to Q4 2026 data
+  '/registry-essentials':                '2026-12-06', // Q4 2026 gear prices
   '/state-childcare-costs':              '2026-04-30', // state CSV last reviewed
   '/maternity-leave-by-state':           '2026-05-19', // state_leave CSV refresh
   '/monthly-baby-budget':                '2026-05-08',
   '/daycare-vs-nanny-cost':              '2026-05-08',
-  '/methodology':                        '2026-05-21', // download table added
-  '/about':                              '2026-12-06', // author page + byline added
+  '/methodology':                        '2026-12-06', // Q4 2026 retail snapshot source added
+  '/about':                              '2026-12-06', // about page added
   '/faq':                                '2026-05-08',
   '/privacy':                            '2026-04-15',
   '/terms':                              '2026-04-15',

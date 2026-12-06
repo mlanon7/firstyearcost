@@ -30,7 +30,7 @@ const faq: FAQItem[] = [
   },
   {
     q: 'How much do wipes add to the bill?',
-    a: 'Wipes typically add $15–$30/month for mainstream brands. Buying flushable-style or fragrance-free premium wipes can push that to $40+/month. Most families do fine with mainstream wipes from a warehouse club.',
+    a: 'Wipes typically add $10–$20 a month with store or mainstream brands. Premium water-based wipes can push that to $30 or more a month. Most families do fine with store-brand or mainstream wipes bought in bulk.',
   },
   {
     q: 'Should I stock up on size 1 before birth?',

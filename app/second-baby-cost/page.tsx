@@ -111,7 +111,7 @@ export default function Page() {
               <tbody className="divide-y divide-ink-100 tabular-nums">
                 <Row name="Gear & nursery (one-time)" first="$1,500–$3,800" second="$300–$900" delta="−70%" />
                 <Row name="Clothes (first year)" first="$400–$900" second="$120–$300" delta="−65%" />
-                <Row name="Diapers & wipes" first="$700–$1,100" second="$700–$1,100" delta="≈ same" />
+                <Row name="Diapers & wipes" first="$800–$1,200" second="$800–$1,200" delta="≈ same" />
                 <Row name="Feeding (formula or supplies)" first="$600–$2,400" second="$600–$2,400" delta="≈ same" />
                 <Row name="Childcare (infant slot)" first="full" second="full (sibling discount on older)" delta="+full slot, −5–15% on sibling" />
                 <Row name="Medical / birth OOP" first="planning range" second="similar range" delta="≈ same" />
