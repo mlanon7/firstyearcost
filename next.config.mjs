@@ -17,9 +17,19 @@ const CSP_PROVIDERS = {
     'connect-src':['https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com', 'https://*.google.com', 'https://*.doubleclick.net'],
   },
 
+  // Ahrefs Web Analytics. Always on: the loader is hardcoded in
+  // app/layout.tsx (no env var), so its host must always be allowed. The
+  // script posts events back to its own origin (/api/event). Without these
+  // entries the browser blocks analytics.js and Ahrefs records zero visits.
+  ahrefs: {
+    enabled: true,
+    'script-src': ['https://analytics.ahrefs.com'],
+    'connect-src':['https://analytics.ahrefs.com'],
+  },
+
   // Google Analytics 4 / Tag Manager
   ga4: {
-    enabled: !!process.env.NEXT_PUBLIC_GA_ID,
+    enabled: !!process.env.NEXT_PUBLIC_GA_ID?.trim(),
     'script-src': ['https://www.googletagmanager.com', 'https://www.google-analytics.com'],
     'img-src':    ['https://www.google-analytics.com', 'https://www.googletagmanager.com'],
     'connect-src':['https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'],

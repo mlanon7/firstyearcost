@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { buildGaInitScript, normalizeGaId } from '@/lib/analytics';
 
 // Google Analytics 4 loader — consent-aware via Google Consent Mode v2.
 //
@@ -23,7 +24,9 @@ import { useEffect } from 'react';
 //
 // The cookie banner dispatches `fyc-consent-change`; this component reacts live.
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// Normalized: trims stray whitespace/newlines from the env var and rejects
+// anything that is not a GA4 measurement ID (see lib/analytics.ts).
+const GA_ID = normalizeGaId(process.env.NEXT_PUBLIC_GA_ID);
 const CONSENT_KEY = 'fyc-cookie-consent-v1';
 
 function setAnalyticsConsent(state: 'granted' | 'denied') {
@@ -50,24 +53,10 @@ export function Analytics() {
 
   if (!GA_ID) return null;
 
-  const init = `
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
-gtag('consent', 'default', {
-  analytics_storage: 'granted',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied'
-});
-gtag('config', '${GA_ID}', { anonymize_ip: true });
-`.trim();
-
   return (
     <>
       <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-      <script id="ga-init" dangerouslySetInnerHTML={{ __html: init }} />
+      <script id="ga-init" dangerouslySetInnerHTML={{ __html: buildGaInitScript(GA_ID) }} />
     </>
   );
 }
