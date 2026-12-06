@@ -5,18 +5,20 @@ import { Segmented } from './Segmented';
 import { tipsDiapers, tipsDiaperBrand, tipsBulkBuy } from '@/content/optionTips';
 import { Slider } from './Slider';
 import { Disclaimer } from './Disclaimer';
-import {
-  diaperUsageByMonth,
-  diaperCostPerUnit,
-  wipesCostPerWipe,
-  wipesPerChange as defaultWipesPerChange,
-  clothDiaperUpfront,
-  clothDiaperWashing,
-} from '@/data/assumptions';
+import { wipesPerChange as defaultWipesPerChange } from '@/data/assumptions';
+import { diaperCost, type DiaperBrand, type DiaperPlan } from '@/lib/diapers';
 import { formatUSD } from '@/lib/format';
 
-type Brand = 'budget' | 'mainstream' | 'premium';
-type Plan = 'disposable' | 'cloth' | 'mix';
+type Brand = DiaperBrand;
+type Plan = DiaperPlan;
+
+// Comparison box: three common setups at the default wipes rate, priced by
+// the same model as the calculator.
+const COMPARE = [
+  { label: 'Disposable, mainstream, bulk', r: diaperCost({ plan: 'disposable', brand: 'mainstream', bulkBuy: true, wipesPerChange: defaultWipesPerChange }) },
+  { label: 'Disposable, premium', r: diaperCost({ plan: 'disposable', brand: 'premium', bulkBuy: true, wipesPerChange: defaultWipesPerChange }) },
+  { label: 'Cloth (incl. upfront + wash)', r: diaperCost({ plan: 'cloth', brand: 'mainstream', bulkBuy: true, wipesPerChange: defaultWipesPerChange }) },
+];
 
 export function DiaperCalculator() {
   const [plan, setPlan] = useState<Plan>('disposable');
@@ -25,59 +27,10 @@ export function DiaperCalculator() {
   const [bulkBuy, setBulkBuy] = useState(true);
   const [perDayOverride, setPerDayOverride] = useState<number | null>(null);
 
-  const result = useMemo(() => {
-    const monthly = diaperUsageByMonth.map((m) => {
-      const perDay = perDayOverride ?? m.perDay;
-      const days = 30.4;
-      const numDiapers = perDay * days;
-      let dispCost = 0;
-      let clothCost = 0;
-      const c = diaperCostPerUnit[brand];
-      const unitCost = bulkBuy ? c.low * 1.05 : c.high * 0.95;
-
-      if (plan === 'disposable') dispCost = numDiapers * unitCost;
-      else if (plan === 'cloth') clothCost = (clothDiaperUpfront.mid / 12) + ((clothDiaperWashing.perMonthLow + clothDiaperWashing.perMonthHigh) / 2);
-      else {
-        dispCost = numDiapers * 0.6 * unitCost;
-        clothCost = (clothDiaperUpfront.mid * 0.7 / 12) + ((clothDiaperWashing.perMonthLow + clothDiaperWashing.perMonthHigh) / 2 * 0.6);
-      }
-
-      const wipeRate = brand === 'budget' ? wipesCostPerWipe.budget : brand === 'premium' ? wipesCostPerWipe.premium : wipesCostPerWipe.mainstream;
-      const wipeCost = numDiapers * wipesPerChange * wipeRate;
-      const monthCost = dispCost + clothCost + wipeCost;
-
-      return {
-        month: m.month,
-        perDay,
-        numDiapers: Math.round(numDiapers),
-        dispCost,
-        clothCost,
-        wipeCost,
-        monthCost,
-      };
-    });
-
-    const totalDiapers = monthly.reduce((a, m) => a + m.numDiapers, 0);
-    const annual = monthly.reduce((a, m) => a + m.monthCost, 0);
-    const monthlyAvg = annual / 12;
-
-    // Planning band: the same usage priced at the low and high end of each
-    // CSV range (per-diaper price for the tier, cloth kit, washing). Wipes are
-    // held at the chosen tier's rate in both bounds.
-    const c = diaperCostPerUnit[brand];
-    const bound = (unit: number, kit: number, wash: number) =>
-      monthly.reduce((a, m) => {
-        const n = m.perDay * 30.4;
-        const disp = plan === 'disposable' ? n * unit : plan === 'mix' ? n * 0.6 * unit : 0;
-        const cloth =
-          plan === 'cloth' ? kit / 12 + wash : plan === 'mix' ? (kit * 0.7) / 12 + wash * 0.6 : 0;
-        return a + disp + cloth + m.wipeCost;
-      }, 0);
-    const low = Math.min(annual, bound(c.low, clothDiaperUpfront.low, clothDiaperWashing.perMonthLow));
-    const high = Math.max(annual, bound(c.high, clothDiaperUpfront.high, clothDiaperWashing.perMonthHigh));
-
-    return { monthly, totalDiapers, annual, monthlyAvg, low, high };
-  }, [plan, brand, wipesPerChange, bulkBuy, perDayOverride]);
+  const result = useMemo(
+    () => diaperCost({ plan, brand, wipesPerChange, bulkBuy, perDayOverride }),
+    [plan, brand, wipesPerChange, bulkBuy, perDayOverride],
+  );
 
   return (
     <div className="grid lg:grid-cols-[1fr_minmax(0,420px)] gap-6">
@@ -177,18 +130,12 @@ export function DiaperCalculator() {
         <div className="card p-6">
           <h3 className="font-semibold text-ink-900 mb-3">Disposable vs. cloth — first year</h3>
           <ul className="text-sm text-ink-700 space-y-2">
-            <li className="flex justify-between">
-              <span>Disposable, mainstream, bulk</span>
-              <span className="font-semibold tabular-nums">~$700–$950</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Disposable, premium</span>
-              <span className="font-semibold tabular-nums">~$1,100–$1,500</span>
-            </li>
-            <li className="flex justify-between">
-              <span>Cloth (incl. upfront + wash)</span>
-              <span className="font-semibold tabular-nums">~$550–$1,100</span>
-            </li>
+            {COMPARE.map(({ label, r }) => (
+              <li key={label} className="flex justify-between gap-3">
+                <span>{label}</span>
+                <span className="font-semibold tabular-nums">{formatUSD(r.low)}–{formatUSD(r.high)}</span>
+              </li>
+            ))}
           </ul>
           <p className="mt-3 text-xs text-ink-500 leading-relaxed">
             Cloth saves more in years two and beyond — especially if reused for a sibling.

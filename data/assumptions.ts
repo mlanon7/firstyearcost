@@ -119,7 +119,7 @@ export const unsureSuppliesAllowance = {
 // GEAR & NURSERY (one-time)
 // ============================================================================
 //
-// Retail snapshots Q1 2026. Ranges reflect budget store brands through premium.
+// Retail snapshot Q4 2026 (sampled 2026-12-06). Ranges reflect budget store brands through premium.
 // "Used/gifted" assumes registry coverage or hand-me-downs.
 
 export type GearTier = 'budget' | 'standard' | 'premium';

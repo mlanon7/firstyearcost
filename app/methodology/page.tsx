@@ -85,14 +85,14 @@ export default function Page() {
           <p>
             Monthly diaper usage tapers from 10–12 changes per day at birth to about 5 by month 12, consistent with
             AAP guidance and parent surveys. Per-diaper costs are sampled across budget store brands, mainstream
-            (Pampers/Huggies), and premium (Honest, Coterie, Hello Bello) at major U.S. retailers — last reviewed
-            Q1 2026. Cloth diapering includes upfront stash cost and a monthly washing/electricity range.
+            (Pampers/Huggies), and premium (Honest, Coterie) at major U.S. retailers — last sampled
+            December 2026. Cloth diapering includes upfront stash cost and a monthly washing/electricity range.
           </p>
           <h3>Feeding</h3>
           <p>
-            Standard powder formula assumes typical infant intake (around 25–30 oz/day in early months) at
-            mainstream-tier retail prices. Sensitive, hypoallergenic, and ready-to-feed formulas use known retail
-            premiums over standard. Breastfeeding supplies cover one pump (insurance covers most cases under the
+            Each formula type (standard, sensitive, hypoallergenic, ready-to-feed) is priced directly: the retail price
+            per prepared ounce, from store brands to name brands, times typical infant intake of about 25–30 oz/day.
+            Prices last sampled December 2026. Breastfeeding supplies cover one pump (insurance covers most cases under the
             ACA), bottles, parts replacement, bras, pads, and an optional lactation consultant out-of-pocket.
           </p>
           <h3>Gear & nursery</h3>
