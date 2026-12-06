@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowRight, Copy, Printer, RotateCcw, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ChevronUp, Copy, Printer, RotateCcw, Sparkles } from 'lucide-react';
 import {
   calculate,
   defaultInputs,
@@ -34,6 +35,34 @@ export function MainCalculator() {
   const [copied, setCopied] = useState(false);
 
   const result = useMemo(() => calculate(inputs), [inputs]);
+
+  // Mobile result bar: below lg the result card sits under the inputs, so a
+  // parent changing inputs cannot see the number move. Show a fixed bar while
+  // the calculator is on screen but the result card is not.
+  const sectionRef = useRef<HTMLElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const [sectionVisible, setSectionVisible] = useState(false);
+  const [resultVisible, setResultVisible] = useState(true);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const card = resultRef.current;
+    if (!section || !card || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === section) setSectionVisible(e.isIntersecting);
+        if (e.target === card) setResultVisible(e.isIntersecting);
+      }
+    });
+    io.observe(section);
+    io.observe(card);
+    return () => io.disconnect();
+  }, []);
+  const showBar = sectionVisible && !resultVisible;
+
+  function scrollToResult() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resultRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
 
   function setField<K extends keyof CalculatorInputs>(k: K, v: CalculatorInputs[K]) {
     setInputs((prev) => {
@@ -102,7 +131,7 @@ export function MainCalculator() {
   ];
 
   return (
-    <section id="calculator" className="container-pg">
+    <section id="calculator" ref={sectionRef} className="container-pg">
       <div className="grid lg:grid-cols-[1fr_minmax(0,420px)] gap-6">
         {/* INPUTS COLUMN */}
         <div className="card p-6 lg:p-8 space-y-6">
@@ -370,12 +399,12 @@ export function MainCalculator() {
 
         {/* RESULTS COLUMN */}
         <aside className="lg:sticky lg:top-20 self-start space-y-5 print:static">
-          <div className="card p-6 bg-gradient-to-br from-white to-teal-50/40 border-teal-200">
+          <div ref={resultRef} className="card p-6 bg-gradient-to-br from-white to-teal-50/40 border-teal-200">
             <p className="pill pill-teal mb-2">Estimated first-year total</p>
             <p className="text-4xl font-extrabold tracking-tight text-ink-900 tabular-nums">
               {formatUSD(result.total.mid)}
             </p>
-            <p className="mt-1.5 text-sm text-ink-600 tabular-nums">
+            <p className="mt-1.5 text-base font-semibold text-ink-800 tabular-nums">
               Range {formatUSD(result.total.low)} – {formatUSD(result.total.high)}
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
@@ -409,9 +438,54 @@ export function MainCalculator() {
             <BreakdownBar rows={breakdownRows} />
           </div>
 
+          <div className="card p-6">
+            <h3 className="font-semibold text-ink-900 mb-3">Ways families lower this</h3>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/childcare-subsidy-calculator" className="group flex gap-2 text-ink-800 hover:text-teal-700">
+                  <ArrowRight className="w-4 h-4 text-teal-600 mt-0.5 shrink-0" />
+                  <span>Check whether your state childcare subsidy applies</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/dependent-care-fsa-vs-tax-credit" className="group flex gap-2 text-ink-800 hover:text-teal-700">
+                  <ArrowRight className="w-4 h-4 text-teal-600 mt-0.5 shrink-0" />
+                  <span>Compare a Dependent Care FSA with the federal childcare tax credit</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/maternity-leave-by-state" className="group flex gap-2 text-ink-800 hover:text-teal-700">
+                  <ArrowRight className="w-4 h-4 text-teal-600 mt-0.5 shrink-0" />
+                  <span>See whether your state offers paid family leave</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
           <Disclaimer />
         </aside>
       </div>
+
+      {/* Mobile-only result bar (see showBar above). Hidden from print and
+          from lg up, where the result card is sticky beside the inputs. */}
+      <button
+        type="button"
+        onClick={scrollToResult}
+        aria-hidden={!showBar}
+        tabIndex={showBar ? 0 : -1}
+        className={`result-bar lg:hidden no-print ${showBar ? 'is-visible' : ''}`}
+      >
+        <span className="min-w-0 text-left">
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-500">First-year total</span>
+          <span className="block text-sm font-semibold text-ink-800 tabular-nums truncate">
+            {formatUSD(result.total.low)} – {formatUSD(result.total.high)}
+          </span>
+        </span>
+        <span className="flex items-center gap-1.5 shrink-0">
+          <span className="text-xl font-extrabold text-ink-900 tabular-nums">{formatUSD(result.total.mid)}</span>
+          <ChevronUp className="w-4 h-4 text-ink-500" aria-hidden />
+        </span>
+      </button>
 
       {/* Bottom: chart, stats, lists */}
       <div className="mt-10 grid lg:grid-cols-3 gap-6">

@@ -61,7 +61,22 @@ export function DiaperCalculator() {
     const annual = monthly.reduce((a, m) => a + m.monthCost, 0);
     const monthlyAvg = annual / 12;
 
-    return { monthly, totalDiapers, annual, monthlyAvg };
+    // Planning band: the same usage priced at the low and high end of each
+    // CSV range (per-diaper price for the tier, cloth kit, washing). Wipes are
+    // held at the chosen tier's rate in both bounds.
+    const c = diaperCostPerUnit[brand];
+    const bound = (unit: number, kit: number, wash: number) =>
+      monthly.reduce((a, m) => {
+        const n = m.perDay * 30.4;
+        const disp = plan === 'disposable' ? n * unit : plan === 'mix' ? n * 0.6 * unit : 0;
+        const cloth =
+          plan === 'cloth' ? kit / 12 + wash : plan === 'mix' ? (kit * 0.7) / 12 + wash * 0.6 : 0;
+        return a + disp + cloth + m.wipeCost;
+      }, 0);
+    const low = Math.min(annual, bound(c.low, clothDiaperUpfront.low, clothDiaperWashing.perMonthLow));
+    const high = Math.max(annual, bound(c.high, clothDiaperUpfront.high, clothDiaperWashing.perMonthHigh));
+
+    return { monthly, totalDiapers, annual, monthlyAvg, low, high };
   }, [plan, brand, wipesPerChange, bulkBuy, perDayOverride]);
 
   return (
@@ -150,6 +165,9 @@ export function DiaperCalculator() {
           <p className="pill pill-coral mb-2">Estimated first-year cost</p>
           <p className="text-4xl font-extrabold tracking-tight text-ink-900 tabular-nums">
             {formatUSD(result.annual)}
+          </p>
+          <p className="mt-1.5 text-base font-semibold text-ink-800 tabular-nums">
+            Range {formatUSD(result.low)} – {formatUSD(result.high)}
           </p>
           <p className="mt-1 text-sm text-ink-600 tabular-nums">
             ~{result.totalDiapers.toLocaleString()} diapers · {formatUSD(result.monthlyAvg)}/mo avg

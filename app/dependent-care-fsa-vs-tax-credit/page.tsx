@@ -10,6 +10,7 @@ import { EmailCapture } from '@/components/EmailCapture';
 import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 const URL = 'https://firstyearcost.com/dependent-care-fsa-vs-tax-credit';
 
@@ -74,6 +75,7 @@ export default function Page() {
             <h1 className="h1 text-ink-900">
               Dependent Care FSA vs. Child Care Tax Credit
             </h1>
+            <Byline path="/dependent-care-fsa-vs-tax-credit" />
             <p className="lede mt-4">
               Two federal levers cut your childcare bill — a pre-tax dependent-care
               FSA at work, and the Child &amp; Dependent Care Tax Credit (CDCTC) at

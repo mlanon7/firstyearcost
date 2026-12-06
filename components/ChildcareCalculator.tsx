@@ -190,7 +190,7 @@ export function ChildcareCalculator({
           <p className="text-4xl font-extrabold tracking-tight text-ink-900 tabular-nums">
             {formatUSD(result.periodMid)}
           </p>
-          <p className="mt-1 text-sm text-ink-600 tabular-nums">
+          <p className="mt-1.5 text-base font-semibold text-ink-800 tabular-nums">
             Range {formatUSD(result.periodLow)} – {formatUSD(result.periodHigh)}
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3">

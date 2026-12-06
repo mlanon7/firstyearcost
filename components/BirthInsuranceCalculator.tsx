@@ -198,7 +198,7 @@ export function BirthInsuranceCalculator() {
           <p className="text-4xl font-extrabold tracking-tight text-ink-900 tabular-nums">
             {formatUSD(result.total.mid)}
           </p>
-          <p className="mt-1 text-sm text-ink-600 tabular-nums">
+          <p className="mt-1.5 text-base font-semibold text-ink-800 tabular-nums">
             Range {formatUSD(result.total.low)} – {formatUSD(result.total.high)}
           </p>
           <hr className="my-4 border-ink-100" />

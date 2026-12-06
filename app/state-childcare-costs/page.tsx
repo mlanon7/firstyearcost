@@ -7,6 +7,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { BreadcrumbsJsonLd, DatasetJsonLd } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Infant Childcare Costs by State — All 50 States + DC',
@@ -43,6 +44,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">Childcare data</p>
             <h1 className="h1 text-ink-900">Infant childcare costs by state</h1>
+            <Byline path="/state-childcare-costs" />
             <p className="lede mt-4">
               Annual cost ranges for center daycare, family home daycare, and full-time nannies — across all
               50 states plus DC. Click any state for the detailed page and a state-specific calculator.

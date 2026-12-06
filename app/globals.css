@@ -53,18 +53,24 @@ body {
 .h4 { @apply font-bold text-xl tracking-tight; }
 .lede { @apply text-lg sm:text-xl text-ink-600 leading-relaxed; }
 
-/* Card surfaces */
-.card {
-  background: rgb(var(--bg-elev));
-  border: 1px solid rgb(var(--line));
-  border-radius: 1.25rem;
-  box-shadow: 0 1px 3px rgba(72,48,24,0.07), 0 8px 24px rgba(72,48,24,0.06);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-.card-tight {
-  background: rgb(var(--bg-elev));
-  border: 1px solid rgb(var(--line));
-  border-radius: 0.875rem;
+/* Card surfaces.
+   In @layer components so utilities written on an element win: without it
+   these unlayered rules (declared after @tailwind utilities) silently beat
+   `bg-ink-900`, `bg-gradient-*`, `border-*` and `max-w-*`, which rendered the
+   dark CTA panels as white text on cream. */
+@layer components {
+  .card {
+    background: rgb(var(--bg-elev));
+    border: 1px solid rgb(var(--line));
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 3px rgba(72,48,24,0.07), 0 8px 24px rgba(72,48,24,0.06);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .card-tight {
+    background: rgb(var(--bg-elev));
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.875rem;
+  }
 }
 
 /* Buttons — warmer hover shading with layered shadow + slight darken */
@@ -103,7 +109,12 @@ body {
   transform: translateY(-1px);
   box-shadow: 0 4px 8px rgba(72,48,24,0.18), 0 12px 28px rgba(72,48,24,0.18);
 }
-.btn-primary:active { transform: translateY(0); }
+.btn-primary:active { transform: translateY(0) scale(0.97); }
+/* Press feedback on every button: confirms the tap landed. */
+.btn:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:active, .btn-primary:hover, .btn-primary:active { transform: none; }
+}
 
 .btn-accent {
   background: rgb(var(--teal));
@@ -426,23 +437,25 @@ input.input:focus {
   .fyc-range::-moz-range-thumb { width: 20px; height: 20px; }
 }
 
-/* Section */
-.section {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-@media (min-width: 768px) {
-  .section { padding-top: 6rem; padding-bottom: 6rem; }
-}
+/* Section + container — layered for the same reason as .card: a
+   `max-w-3xl` on a .container-pg must actually narrow the text column. */
+@layer components {
+  .section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  @media (min-width: 768px) {
+    .section { padding-top: 6rem; padding-bottom: 6rem; }
+  }
 
-/* Container */
-.container-pg {
-  width: 100%;
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  .container-pg {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
 }
 
 /* Prose tweaks */
@@ -487,4 +500,40 @@ input.input:focus {
 /* Subtle card hover lift used by CalcLink etc. */
 .hover\:shadow-pop:hover {
   box-shadow: 0 4px 8px rgba(72,48,24,0.08), 0 16px 40px rgba(72,48,24,0.10);
+}
+
+/* Mobile result bar (MainCalculator). In @layer components so the lg:hidden
+   utility can override its display. Slides up from the bottom edge with a
+   strong ease-out; no motion for users who ask for reduced motion. */
+@layer components {
+  .result-bar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem 0.625rem 1rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(var(--teal) / 0.35);
+    background: rgb(255 255 255 / 0.97);
+    box-shadow: 0 4px 8px rgba(72,48,24,0.08), 0 16px 40px rgba(72,48,24,0.14);
+    -webkit-tap-highlight-color: transparent;
+    transform: translateY(calc(100% + 1.5rem));
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease;
+  }
+  .result-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .result-bar:active { transform: scale(0.98); }
+  @media (prefers-reduced-motion: reduce) {
+    .result-bar { transition: opacity 150ms ease; }
+  }
 }

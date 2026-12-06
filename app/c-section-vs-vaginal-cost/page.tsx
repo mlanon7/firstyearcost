@@ -10,6 +10,7 @@ import { formatUSD } from '@/lib/format';
 import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 const URL = 'https://firstyearcost.com/c-section-vs-vaginal-cost';
 
@@ -90,6 +91,7 @@ export default function Page() {
             <h1 className="h1 text-ink-900">
               C-section vs. vaginal birth: what each actually costs in 2026.
             </h1>
+            <Byline path="/c-section-vs-vaginal-cost" />
             <p className="lede mt-4">
               Billed totals, employer-plan out-of-pocket, marketplace,
               Medicaid, and uninsured — broken down by delivery type. Plus

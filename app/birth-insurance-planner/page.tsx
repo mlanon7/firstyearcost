@@ -6,6 +6,7 @@ import { FAQ, FAQSchema, type FAQItem } from '@/components/FAQ';
 import { NextStepCTA } from '@/components/NextStepCTA';
 import { BreadcrumbsJsonLd } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Birth & Insurance Out-of-Pocket Planner',
@@ -52,6 +53,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-coral mb-3">Specialized calculator</p>
             <h1 className="h1 text-ink-900">Birth & insurance out-of-pocket planner</h1>
+            <Byline path="/birth-insurance-planner" />
             <p className="lede mt-4">
               Plan birth and newborn medical costs by insurance type and delivery type — with
               the right questions to ask your insurer and hospital before the bill arrives.

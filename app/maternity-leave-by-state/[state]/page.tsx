@@ -11,6 +11,7 @@ import { Disclaimer } from '@/components/Disclaimer';
 import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 type Params = { state: string };
 
@@ -83,6 +84,7 @@ export default function Page({ params }: { params: Params }) {
             <h1 className="h1 text-ink-900">
               Paid maternity & paternity leave in {s.name}
             </h1>
+            <Byline path="/maternity-leave-by-state" />
             <p className="lede mt-4">
               {s.paidLeaveWeeks > 0
                 ? `${s.name} runs the ${s.program} program. Here's what you'll actually receive — and how to combine it with FMLA, short-term disability, and employer top-ups.`
