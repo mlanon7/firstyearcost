@@ -8,6 +8,7 @@ import { Disclaimer } from '@/components/Disclaimer';
 import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 const URL = 'https://firstyearcost.com/second-baby-cost';
 
@@ -76,6 +77,7 @@ export default function Page() {
             <h1 className="h1 text-ink-900">
               How much does a second baby actually cost?
             </h1>
+            <Byline path="/second-baby-cost" />
             <p className="lede mt-4">
               Less than the first, but not by half. Here's what changes,
               what doesn't, and how to model it before the second one

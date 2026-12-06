@@ -6,6 +6,7 @@ import { FAQ, FAQSchema, type FAQItem } from '@/components/FAQ';
 import { NextStepCTA } from '@/components/NextStepCTA';
 import { BreadcrumbsJsonLd } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Childcare Cost Calculator — Daycare & Nanny',
@@ -52,6 +53,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">Specialized calculator</p>
             <h1 className="h1 text-ink-900">Infant childcare cost calculator</h1>
+            <Byline path="/childcare-calculator" />
             <p className="lede mt-4">
               Compare center daycare, home daycare, nanny, nanny share, and part-time care
               in your state — by hours per week and months needed.

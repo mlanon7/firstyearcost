@@ -3,6 +3,7 @@ import { FAQ, FAQSchema, type FAQItem } from '@/components/FAQ';
 import { SectionHeader } from '@/components/SectionHeader';
 import { BreadcrumbsJsonLd } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Frequently Asked Questions',
@@ -70,6 +71,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">Help & FAQ</p>
             <h1 className="h1 text-ink-900">Frequently asked questions</h1>
+            <Byline path="/faq" />
             <p className="lede mt-4">
               Common questions about the calculator, our methodology, and how the site works.
             </p>

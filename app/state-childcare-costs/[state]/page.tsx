@@ -9,6 +9,7 @@ import { Disclaimer } from '@/components/Disclaimer';
 import { ChildcareCalculator } from '@/components/ChildcareCalculator';
 import { BreadcrumbsJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
+import { Byline } from '@/components/Byline';
 
 export async function generateStaticParams() {
   return stateChildcare.map((s) => ({ state: slugifyState(s.name) }));
@@ -89,6 +90,7 @@ export default function Page({ params }: { params: { state: string } }) {
           <div className="max-w-3xl">
             <p className="pill pill-teal mb-3">{s.name}</p>
             <h1 className="h1 text-ink-900">Infant childcare cost in {s.name}</h1>
+            <Byline path="/state-childcare-costs" />
             <p className="lede mt-4">
               Center-based infant care in {s.name} typically runs <strong>{formatUSD(s.centerLow)}–{formatUSD(s.centerHigh)}</strong> per year,
               or about <strong>{formatUSD(s.centerLow / 12)}–{formatUSD(s.centerHigh / 12)}</strong> per month.

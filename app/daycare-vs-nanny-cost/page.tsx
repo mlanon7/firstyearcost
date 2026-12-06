@@ -8,6 +8,7 @@ import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/componen
 import { reviewDateFor } from '@/lib/reviewDates';
 
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Daycare vs. Nanny Cost — Which Is Cheaper?',
@@ -64,6 +65,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">Care comparison</p>
             <h1 className="h1 text-ink-900">Daycare vs. nanny vs. nanny share — which is cheaper?</h1>
+            <Byline path="/daycare-vs-nanny-cost" />
             <p className="lede mt-4">
               For one infant, daycare is almost always cheaper. With two children or a nanny share, the math shifts.
               Here's a clear breakdown.

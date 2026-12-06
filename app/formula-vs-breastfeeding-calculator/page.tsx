@@ -6,6 +6,7 @@ import { FAQ, FAQSchema, type FAQItem } from '@/components/FAQ';
 import { NextStepCTA } from '@/components/NextStepCTA';
 import { BreadcrumbsJsonLd } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Formula vs. Breastfeeding Cost Calculator',
@@ -52,6 +53,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-sun mb-3">Specialized calculator</p>
             <h1 className="h1 text-ink-900">Formula vs. breastfeeding cost calculator</h1>
+            <Byline path="/formula-vs-breastfeeding-calculator" />
             <p className="lede mt-4">
               Estimate first-year feeding cost — formula, breastfeeding, or combo — with realistic
               pump, bottle, and lactation support ranges.

@@ -10,6 +10,7 @@ import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/componen
 import { reviewDateFor } from '@/lib/reviewDates';
 import { EmailCapture } from '@/components/EmailCapture';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 const URL = 'https://firstyearcost.com/childcare-subsidy-calculator';
 
@@ -77,6 +78,7 @@ export default function Page() {
             <h1 className="h1 text-ink-900">
               How much of your childcare bill can you get back?
             </h1>
+            <Byline path="/childcare-subsidy-calculator" />
             <p className="lede mt-4">
               Estimate the federal Child & Dependent Care Tax Credit (CDCTC) plus
               dependent-care FSA savings — the two biggest levers most families

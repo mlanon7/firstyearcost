@@ -6,6 +6,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { NextStepCTA } from '@/components/NextStepCTA';
 import { BreadcrumbsJsonLd, DatasetJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Methodology & Sources',
@@ -51,6 +52,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">How we build estimates</p>
             <h1 className="h1 text-ink-900">Methodology & sources</h1>
+            <Byline path="/methodology" />
             <p className="lede mt-4">
               Each data table on this site is backed by a named source, last-reviewed
               date, and adjustment notes — and every CSV is downloadable below. Provenance

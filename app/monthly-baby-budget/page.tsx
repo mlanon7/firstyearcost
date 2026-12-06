@@ -7,6 +7,7 @@ import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/componen
 import { reviewDateFor } from '@/lib/reviewDates';
 
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Month-by-Month Baby Budget — What to Expect Each Month',
@@ -57,6 +58,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">Planning guide</p>
             <h1 className="h1 text-ink-900">Month-by-month baby budget</h1>
+            <Byline path="/monthly-baby-budget" />
             <p className="lede mt-4">
               Where the first-year money actually goes — by month. Use this to plan cash flow,
               not just totals.

@@ -10,6 +10,7 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { FAQ, FAQSchema } from '@/components/FAQ';
 import { faqHome } from '@/content/faqHome';
 import { EmailCapture } from '@/components/EmailCapture';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -31,6 +32,7 @@ export default function HomePage() {
             <h1 className="h1 text-ink-900">
               Estimate your baby's <span className="text-teal-600">first-year cost</span>.
             </h1>
+            <Byline path="/" />
             <p className="lede mt-5 max-w-2xl">
               Plan diapers, feeding, childcare, baby gear, medical bills, and monthly expenses
               with realistic ranges based on your state, insurance, and choices — not generic

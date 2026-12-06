@@ -8,6 +8,7 @@ import { Disclaimer } from '@/components/Disclaimer';
 import { BreadcrumbsJsonLd, DatasetJsonLd } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 const URL = 'https://firstyearcost.com/maternity-leave-by-state';
 
@@ -55,6 +56,7 @@ export default function Page() {
             <h1 className="h1 text-ink-900">
               Paid maternity & paternity leave — every state, 2026
             </h1>
+            <Byline path="/maternity-leave-by-state" />
             <p className="lede mt-4">
               Thirteen jurisdictions, including DC, now run a paid family-leave
               program. Most of the country still has only the unpaid federal

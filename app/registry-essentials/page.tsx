@@ -11,6 +11,7 @@ import { AffiliateLink, AffiliateDisclosure } from '@/components/AffiliateLink';
 import { BreadcrumbsJsonLd, ArticleJsonLd, VisibleBreadcrumbs } from '@/components/Breadcrumbs';
 import { reviewDateFor } from '@/lib/reviewDates';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 const URL = 'https://firstyearcost.com/registry-essentials';
 
@@ -89,6 +90,7 @@ export default function Page() {
           <div className="max-w-3xl">
             <p className="pill pill-teal mb-3">Registry checklist</p>
             <h1 className="h1 text-ink-900">The registry checklist that doesn't oversell you.</h1>
+            <Byline path="/registry-essentials" />
             <p className="lede mt-4">
               Sorted into three buckets: <strong>must-have before birth</strong>,{' '}
               <strong>safety — buy new</strong>, and <strong>can wait</strong>.

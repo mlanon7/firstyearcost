@@ -46,6 +46,7 @@ export function Footer() {
             <li><Link href="/c-section-vs-vaginal-cost" className="hover:text-ink-900">C-section vs. vaginal cost</Link></li>
             <li><Link href="/second-baby-cost" className="hover:text-ink-900">Second-baby cost</Link></li>
             <li><Link href="/registry-essentials" className="hover:text-ink-900">Registry essentials</Link></li>
+            <li><Link href="/about" className="hover:text-ink-900">About</Link></li>
             <li><Link href="/methodology" className="hover:text-ink-900">Methodology</Link></li>
             <li><Link href="/faq" className="hover:text-ink-900">FAQ</Link></li>
             <li><Link href="/privacy" className="hover:text-ink-900">Privacy</Link></li>

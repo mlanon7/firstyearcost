@@ -6,6 +6,7 @@ import { FAQ, FAQSchema, type FAQItem } from '@/components/FAQ';
 import { NextStepCTA } from '@/components/NextStepCTA';
 import { BreadcrumbsJsonLd } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Diaper Cost Calculator — Disposable vs. Cloth',
@@ -52,6 +53,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-coral mb-3">Specialized calculator</p>
             <h1 className="h1 text-ink-900">Diaper & wipes cost calculator</h1>
+            <Byline path="/diaper-calculator" />
             <p className="lede mt-4">
               Disposable vs. cloth, brand tier, bulk-buy effect — and a month-by-month
               usage breakdown so you don't over-stockpile size 1.

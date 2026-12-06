@@ -6,6 +6,7 @@ import { FAQ, FAQSchema, type FAQItem } from '@/components/FAQ';
 import { NextStepCTA } from '@/components/NextStepCTA';
 import { BreadcrumbsJsonLd } from '@/components/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
+import { Byline } from '@/components/Byline';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Baby Gear Budget Planner — What to Buy Before Birth',
@@ -52,6 +53,7 @@ export default function Page() {
           <div className="max-w-2xl">
             <p className="pill pill-teal mb-3">Specialized calculator</p>
             <h1 className="h1 text-ink-900">Baby gear budget planner</h1>
+            <Byline path="/baby-gear-budget" />
             <p className="lede mt-4">
               Plan your gear by tier and registry help. We flag what to buy new for safety
               and what's fine to take secondhand.

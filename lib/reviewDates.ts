@@ -27,6 +27,7 @@ export const REVIEW_DATES = {
   '/monthly-baby-budget':                '2026-05-08',
   '/daycare-vs-nanny-cost':              '2026-05-08',
   '/methodology':                        '2026-05-21', // download table added
+  '/about':                              '2026-12-06', // author page + byline added
   '/faq':                                '2026-05-08',
   '/privacy':                            '2026-04-15',
   '/terms':                              '2026-04-15',
@@ -46,4 +47,17 @@ export function reviewDateFor(path: string): string {
   if (path.startsWith('/state-childcare-costs/')) return REVIEW_DATES['/state-childcare-costs'];
   if (path.startsWith('/maternity-leave-by-state/')) return REVIEW_DATES['/maternity-leave-by-state'];
   return SITE_LAUNCH_FALLBACK;
+}
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/** "2026-05-08" → "May 8, 2026". Parsed by hand so the server's time zone
+ *  can never shift the day. Returns the input unchanged if it is not a date. */
+export function formatReviewDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d || m < 1 || m > 12) return iso;
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
